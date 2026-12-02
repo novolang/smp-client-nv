@@ -426,13 +426,6 @@ fn finish(r: Run, outcome: Outcome, code: Int, why: Str) [mutate]
     run.why = why
     run.finished = true
 
-// The smaller of two numbers.
-@tier(app)
-fn least(a: Int, b: Int) -> Int
-    if a < b
-        return a
-    b
-
 // Reaches the device again: tries `reopen` until it answers true or `budget_ms` has gone by on the clock, with pauses that double from the
 // plan's first to its largest.  Answers whether the link is up.
 @tier(app)
@@ -448,8 +441,8 @@ fn reconnect<T: Transport[e] + Reopen[f], K: Clock[g]>(t: T, r: Run, plan: Plan,
         if t.reopen(left)
             run.reconnects = run.reconnects + 1
             return true
-        clk.sleep_ms(least(pause, left))
-        pause = least(pause * 2, plan.poll_max_ms)
+        clk.sleep_ms(math.min(pause, left))
+        pause = math.min(pause * 2, plan.poll_max_ms)
     false
 
 // What a failed command means for the run.  Answers true when the run goes on: the device is reached again, or the command may be asked again.
@@ -645,7 +638,7 @@ fn run<T: Transport[e] + Reopen[f], P: Progress[g], J: Journal[h], K: Clock[k]>(
                         run,
                         plan,
                         clk,
-                        least(plan.link_ms, plan.wait_ms - (clk.now_ms() - run.reset_at)))
+                        math.min(plan.link_ms, plan.wait_ms - (clk.now_ms() - run.reset_at)))
                         clk.sleep_ms(plan.poll_ms)
                         continue
                 match smpapi.image_list(t, plan.call)

@@ -5,6 +5,10 @@ All notable changes to smp-client-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.5 — 2026-12-02
+
+- `smpcli.from_hex` is `bytes.from_hex` with an empty buffer for text that is not hexadecimal; the hand-written digit loop is gone. The answers are the same for an odd length, a character that is not a hex digit and either case of `a` to `f`. The private `least` of `smpflow` is `math.min`. No signature changed.
+
 ## 0.1.4 — 2026-11-27
 
 - `novo update --ble` carries the commands over `smpgatt` through a Central, with no relay process: the toolchain runs the program `novo-update-ble`

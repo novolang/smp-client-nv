@@ -70,25 +70,7 @@ fn words(args: [Str]) -> [Str]
 // The bytes of the hex string, empty when it is not one.
 pub @tier(app)
 fn from_hex(s: Str) -> Bytes
-    var out: [Int] = []
-    if str.len(s) % 2 != 0
-        return bytes.from_byte_list(out)
-    for i in 0..str.len(s) / 2
-        var v = 0
-        for j in 0..2
-            let c = str.byte_at_or(s, 2 * i + j, 0)
-            var d = 0 - 1
-            if c >= '0' and c <= '9'
-                d = c - '0'
-            else if c >= 'a' and c <= 'f'
-                d = c - 'a' + 10
-            else if c >= 'A' and c <= 'F'
-                d = c - 'A' + 10
-            if d < 0
-                return bytes.from_byte_list([])
-            v = v * 16 + d
-        list.push(out, v)
-    bytes.from_byte_list(out)
+    bytes.from_hex(s) ?? bytes.zeros(0)
 
 // Writes `data` to the file `path`.
 pub @tier(app)
